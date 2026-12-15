@@ -10,8 +10,11 @@ const publicDirectory = path.join(__dirname, "..", "public");
 const dataDirectory = path.join(__dirname, "..", "data");
 const storePath = path.join(dataDirectory, "store.json");
 const uploadDirectory = path.join(publicDirectory, "uploads");
-const adminEmail = process.env.ADMIN_EMAIL || "admin@localhost";
-const adminPassword = process.env.ADMIN_PASSWORD || "admin123";
+const adminEmail = process.env.ADMIN_EMAIL;
+const adminPassword = process.env.ADMIN_PASSWORD;
+if (!adminEmail || !adminPassword) {
+  throw new Error("ADMIN_EMAIL and ADMIN_PASSWORD must be configured.");
+}
 const sessions = new Set();
 const maxImageBytes = 5 * 1024 * 1024;
 const imageTypes = {
