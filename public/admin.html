@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Dashboard | Bhattarai Trading</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/admin.css">
+</head>
+<body class="admin-body">
+  <header class="admin-header">
+    <a class="admin-brand" href="/">
+      <span class="admin-brand-mark">BT</span>
+      <span><b>Bhattarai Trading</b><small>Administrator dashboard</small></span>
+    </a>
+    <a class="admin-site-link" href="/">View website</a>
+  </header>
+
+  <main class="admin-main">
+    <section id="loginPanel" class="login-card">
+      <p class="eyebrow">Secure access</p>
+      <h1>Welcome back</h1>
+      <p>Sign in to add products, manage categories and update your shop catalogue.</p>
+      <form id="loginForm" class="admin-form">
+        <label>Email address<input name="email" type="email" autocomplete="email" required></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+        <button class="primary-button" type="submit">Sign in to dashboard</button>
+        <p id="loginStatus" class="status-message" role="status"></p>
+      </form>
+    </section>
+
+    <section id="dashboard" class="dashboard" hidden>
+      <div class="dashboard-heading">
+        <div>
+          <p class="eyebrow">Catalogue management</p>
+          <h1>Shop dashboard</h1>
+          <p>Add products and organise them into categories shown on your website.</p>
+        </div>
+        <button id="logout" class="secondary-button" type="button">Sign out</button>
+      </div>
+
+      <div class="dashboard-stats">
+        <article><span id="productCount">0</span><p>Active products</p></article>
+        <article><span id="categoryCount">0</span><p>Categories</p></article>
+      </div>
+
+      <div class="dashboard-grid">
+        <section class="panel">
+          <div class="panel-heading"><div><p class="eyebrow">New item</p><h2>Add a product</h2></div></div>
+          <form id="productForm" class="admin-form">
+            <label>Product name<input name="name" maxlength="120" placeholder="Example: 18mm Plywood" required></label>
+            <label>Nepali product name (optional)<input name="name_ne" maxlength="120" placeholder="उदाहरण: १८ मिमी प्लाइवुड"></label>
+            <label>Category<select name="category" id="productCategory" required></select></label>
+            <label>Description<textarea name="description" rows="4" maxlength="2000" placeholder="Add sizes, material, quality or other useful details"></textarea></label>
+            <label>Nepali description (optional)<textarea name="description_ne" rows="4" maxlength="2000" placeholder="साइज, सामग्री, गुणस्तर वा अन्य विवरण लेख्नुहोस्"></textarea></label>
+            <label>Price (optional)<div class="price-field"><span>Rs.</span><input name="price" type="number" min="0" step="0.01" placeholder="0"></div></label>
+            <label>Product image<input id="productImage" name="image" type="file" accept="image/jpeg,image/png,image/webp,image/gif" required></label>
+            <p class="field-help">JPG, PNG, WEBP or GIF. Maximum size: 5 MB.</p>
+            <div class="image-preview-wrap"><img id="imagePreview" class="image-preview" alt="Selected product preview" hidden><span id="imagePreviewPlaceholder">Image preview</span></div>
+            <button class="primary-button" type="submit">Add product to website</button>
+            <p id="productStatus" class="status-message" role="status"></p>
+          </form>
+        </section>
+
+        <section class="panel category-panel">
+          <div class="panel-heading"><div><p class="eyebrow">Organise catalogue</p><h2>Product categories</h2></div></div>
+          <form id="categoryForm" class="category-form">
+            <label>New category name<input name="name" maxlength="60" placeholder="Example: Hardware" required></label>
+            <label>Nepali category name (optional)<input name="name_ne" maxlength="60" placeholder="उदाहरण: हार्डवेयर"></label>
+            <button class="secondary-button" type="submit">Add category</button>
+          </form>
+          <p id="categoryStatus" class="status-message" role="status"></p>
+          <div id="categoryList" class="category-list"></div>
+        </section>
+      </div>
+
+      <section class="panel products-panel">
+        <div class="panel-heading">
+          <div><p class="eyebrow">Live catalogue</p><h2>Current products</h2></div>
+          <span id="productListCount" class="item-count"></span>
+        </div>
+        <div id="adminProducts" class="admin-product-grid"></div>
+      </section>
+    </section>
+  </main>
+  <script src="/admin.js"></script>
+</body>
+</html>
