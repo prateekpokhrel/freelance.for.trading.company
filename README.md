@@ -12,7 +12,7 @@ Local furniture catalogue and enquiry site with a local admin dashboard. Product
 The redesigned admin dashboard is at http://localhost:3000/admin.html and is also linked from the homepage navigation. It lets you add product categories, upload products with images and prices, review the live catalogue, and remove products. Default local credentials:
 
 - Email: `null`
-- Password: `null'
+- Password: `null`
 
 For a different local admin login, copy `.env.example` to `.env` and set `ADMIN_EMAIL` and `ADMIN_PASSWORD` before starting the server. The server binds to `127.0.0.1` and is intended for local development only.
 
