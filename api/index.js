@@ -70,6 +70,7 @@ const initialCategories = [
 ];
 
 let store;
+let storePromise;
 
 async function saveStore() {
   const temporaryPath = `${storePath}.${process.pid}.tmp`;
@@ -84,6 +85,7 @@ async function loadStore() {
     if (!Array.isArray(store.products) || !Array.isArray(store.enquiries)) {
       throw new Error("The local data file must contain products and enquiries arrays.");
     }
+
     if (!Array.isArray(store.categories)) {
       store.categories = initialCategories;
       await saveStore();
@@ -93,6 +95,11 @@ async function loadStore() {
     store = { products: initialProducts, categories: initialCategories, enquiries: [] };
     await saveStore();
   }
+}
+
+function ensureStore() {
+  if (!storePromise) storePromise = loadStore();
+  return storePromise;
 }
 
 function categorySlug(name) {
@@ -154,6 +161,16 @@ function requireAdmin(req, res, next) {
 }
 
 app.use(express.json({ limit: "8mb" }));
+
+app.use(async (req, res, next) => {
+  try {
+    await ensureStore();
+    next();
+  } catch (error) {
+    console.error("Could not initialize the data store:", error);
+    res.status(500).json({ error: "The shop data is temporarily unavailable." });
+  }
+});
 
 app.get("/api/health", (req, res) => res.json({ ok: true, service: "Bhattarai Trading API" }));
 
@@ -340,7 +357,7 @@ app.use((req, res) => {
 });
 
 if (require.main === module) {
-  loadStore().then(() => {
+  ensureStore().then(() => {
     const port = Number(process.env.PORT) || 3000;
     app.listen(port, "127.0.0.1", () => {
       console.log(`Bhattarai Trading is running at http://localhost:${port}`);

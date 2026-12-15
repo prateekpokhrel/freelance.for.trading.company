@@ -14,7 +14,13 @@ async function api(path, options = {}) {
       ...(options.headers || {})
     }
   });
-  const result = await response.json();
+  const text = await response.text();
+  let result;
+  try {
+    result = JSON.parse(text);
+  } catch {
+    throw new Error(`The server returned an unexpected response (${response.status}).`);
+  }
   if (!response.ok) throw new Error(result.error || "Request failed");
   return result;
 }
