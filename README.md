@@ -54,4 +54,5 @@ We focus on providing a convenient product selection and enquiry experience. Cus
 At Bhattarai Trading Pvt. Ltd., our goal is to make sourcing timber, wood materials, and furniture easier by bringing product information and customer enquiries together in one convenient place.
 
 **Bhattarai Trading Pvt. Ltd. - Your Trusted Partner for Timber & Furniture.**
-**Crafted by Pratik Pokhrel, For more such work contact through: pratik-pokhrel.com.np**
+
+## Crafted by Pratik Pokhrel, For more such work contact through: pratik-pokhrel.com.np
