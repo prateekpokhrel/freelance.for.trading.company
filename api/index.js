@@ -12,9 +12,6 @@ const storePath = path.join(dataDirectory, "store.json");
 const uploadDirectory = path.join(publicDirectory, "uploads");
 const adminEmail = process.env.ADMIN_EMAIL;
 const adminPassword = process.env.ADMIN_PASSWORD;
-if (!adminEmail || !adminPassword) {
-  throw new Error("ADMIN_EMAIL and ADMIN_PASSWORD must be configured.");
-}
 const sessions = new Set();
 const maxImageBytes = 5 * 1024 * 1024;
 const imageTypes = {
@@ -217,6 +214,9 @@ app.post("/api/enquiries", async (req, res) => {
 });
 
 app.post("/api/admin/login", (req, res) => {
+  if (!adminEmail || !adminPassword) {
+    return res.status(503).json({ error: "Administrator login is not configured on this server." });
+  }
   const { email, password } = req.body || {};
   if (typeof email !== "string" || typeof password !== "string"
       || !safeEqual(email, adminEmail) || !safeEqual(password, adminPassword)) {
