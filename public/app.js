@@ -107,7 +107,17 @@ async function loadProducts() {
     renderFilters();
     renderProducts("all");
   } catch (error) {
-    grid.innerHTML = `<p>${translations[language].productUnavailable}</p>`;
+    try {
+      const fallbackResponse = await fetch("/catalogue.json");
+      if (!fallbackResponse.ok) throw new Error("Could not load fallback catalogue");
+      const fallback = await fallbackResponse.json();
+      allProducts = fallback.products;
+      categories = fallback.categories;
+      renderFilters();
+      renderProducts("all");
+    } catch {
+      grid.innerHTML = `<p>${translations[language].productUnavailable}</p>`;
+    }
   }
 }
 

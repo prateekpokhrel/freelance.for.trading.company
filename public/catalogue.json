@@ -1,0 +1,53 @@
+{
+  "products": [
+    {
+      "id": 4,
+      "name": "Sal Woods",
+      "name_ne": "सालको काठ",
+      "category": "timber",
+      "description": "Sal wood is a high-quality, strong, and durable hardwood known for its excellent strength and density. It is widely used in furniture manufacturing, doors, windows, door frames, pillars, beams, and various construction applications.",
+      "description_ne": "सालको काठ उच्च गुणस्तरको, बलियो र टिकाउ कडा काठ हो। यसको घनत्व र मजबुतीका कारण फर्निचर निर्माण, ढोका, झ्याल, चौखट, खम्बा तथा विभिन्न निर्माण कार्यमा प्रयोग गरिन्छ।",
+      "price": null,
+      "image_url": "/uploads/1797324859597-cc4b4f12a79a0b3f9f1a58b1.jpg",
+      "active": true
+    },
+    {
+      "id": 1,
+      "name": "HMDR Board",
+      "name_ne": "एचएमडीआर बोर्ड",
+      "category": "boards",
+      "description": "High moisture-resistant board for durable interior applications.",
+      "description_ne": "टिकाउ भित्री प्रयोगका लागि उच्च moisture-resistant बोर्ड।",
+      "price": null,
+      "image_url": "/uploads/hmdr.jpg",
+      "active": true
+    },
+    {
+      "id": 2,
+      "name": "MDF Board",
+      "name_ne": "एमडीएफ बोर्ड",
+      "category": "boards",
+      "description": "Medium-density fibreboard for furniture and interior work.",
+      "description_ne": "फर्निचर तथा भित्री कार्यका लागि medium-density fibreboard।",
+      "price": null,
+      "image_url": "/uploads/mdf.jpg",
+      "active": true
+    },
+    {
+      "id": 3,
+      "name": "Plywood",
+      "name_ne": "प्लाइवुड",
+      "category": "boards",
+      "description": "Strong and versatile plywood for construction and furniture projects.",
+      "description_ne": "निर्माण तथा फर्निचर परियोजनाका लागि बलियो र बहुपयोगी प्लाइवुड।",
+      "price": null,
+      "image_url": "/uploads/plywood.jpg",
+      "active": true
+    }
+  ],
+  "categories": [
+    { "id": "boards", "name": "Boards & sheets", "name_ne": "बोर्ड तथा पाना" },
+    { "id": "panels", "name": "Panels", "name_ne": "प्यानल" },
+    { "id": "timber", "name": "Timber", "name_ne": "काठ" }
+  ]
+}
