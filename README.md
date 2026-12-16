@@ -11,7 +11,7 @@ Local furniture catalogue and enquiry site with a local admin dashboard. Product
 
 The redesigned admin dashboard is at http://localhost:3000/admin.html and is also linked from the homepage navigation. It lets you add product categories, upload products with images and prices, review the live catalogue, and remove products.
 
-Copy `.env.example` to `.env` and set `ADMIN_EMAIL` and `ADMIN_PASSWORD` before starting the server. Keep `.env` private; it is ignored by Git. For hosted deployments, add the same variables in the hosting provider's environment settings. The server binds to `127.0.0.1` and is intended for local development only.
+Copy `.env.example` to `.env` and set `ADMIN_EMAIL` and `ADMIN_PASSWORD` before starting the server. Keep `.env` private; it is ignored by Git. For hosted deployments, add the same variables in the hosting provider's environment settings. On Vercel, `/api/*` requests are routed to the shared Express handler so nested admin endpoints work. The server binds to `127.0.0.1` and is intended for local development only.
 
 On first startup, the app creates `data/store.json` with sample products. Administrators can upload a JPG, PNG, WEBP or GIF image (up to 5 MB), add a name, category, description and price, and publish it to the homepage. Admin changes and customer enquiries are saved locally and remain available after restarting the server. Uploaded images are stored in `public/uploads`. Back up the data and uploads folders if you need to keep them.
 
